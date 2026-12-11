@@ -51,6 +51,27 @@ h2{
     background:#0d47a1;
 }
 
+.grid{
+    display:grid;
+    grid-template-columns:repeat(3,1fr);
+    gap:15px;
+    align-items:start;
+}
+
+.grid .card{
+    margin:0;
+}
+
+.grid .card h2{
+    font-size:1.1em;
+}
+
+@media (max-width:800px){
+    .grid{
+        grid-template-columns:1fr;
+    }
+}
+
 .video{
     position:relative;
     padding-bottom:56.25%;
@@ -80,6 +101,7 @@ h2{
 <p><a class="btn-home" href="index.html">Torna alla home</a></p>
 
     
+<div class="grid">
 <div class="card">
 <h2>Fade to Grey</h2>
 <p>Visage</p>
@@ -101,6 +123,7 @@ h2{
 <p>Joy Division</p>
 <div class="video">
 <iframe src="https://www.youtube.com/embed/pS2vsRCzeCU" title="Decades - Joy Division" allowfullscreen loading="lazy"></iframe>
+</div>
 </div>
 </div>
 
