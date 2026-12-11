@@ -2,16 +2,95 @@
 <html lang="it">
 <head>
 <meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Musica</title>
+<style>
+body{
+    font-family: Arial, sans-serif;
+    background:#f5f7fa;
+    margin:0;
+    padding:0;
+}
+
+header{
+    background:#1565c0;
+    color:white;
+    text-align:center;
+    padding:40px;
+}
+
+main{
+    max-width:1000px;
+    margin:auto;
+    padding:20px;
+}
+
+.card{
+    background:white;
+    padding:20px;
+    margin:15px 0;
+    border-radius:12px;
+    box-shadow:0 2px 8px rgba(0,0,0,0.1);
+}
+
+h2{
+    color:#1565c0;
+}
+
+.video{
+    position:relative;
+    padding-bottom:56.25%;
+    height:0;
+    overflow:hidden;
+    border-radius:8px;
+}
+
+.video iframe{
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:100%;
+    border:0;
+}
+</style>
 </head>
 <body>
 
-<h1>Musica</h1>
-<p><a href="https://www.youtube.com/watch?v=UMPC8QJF6sI" target="_blank" rel="noopener">Fade to Grey - Visage</a></p>
-<p><a href="https://www.youtube.com/watch?v=hdFbVklPTjE" target="_blank" rel="noopener">This Fear of Gods - Simple Minds</a></p>
-<p><a href="https://www.youtube.com/watch?v=pS2vsRCzeCU&list=RDpS2vsRCzeCU"_blank" rel="noopener">Decades - Joy Division</a></p>
+<header>
+    <h1>Musica</h1>
+    <p>Quella preferita</p>
+</header>
+
+<main>
+
+<div class="card">
+<h2>Fade to Grey</h2>
+<p>Visage</p>
+<div class="video">
+<iframe src="https://www.youtube.com/embed/UMPC8QJF6sI" title="Fade to Grey - Visage" allowfullscreen loading="lazy"></iframe>
+</div>
+</div>
+
+<div class="card">
+<h2>This Fear of Gods</h2>
+<p>Simple Minds</p>
+<div class="video">
+<iframe src="https://www.youtube.com/embed/hdFbVklPTjE" title="This Fear of Gods - Simple Minds" allowfullscreen loading="lazy"></iframe>
+</div>
+</div>
+
+<div class="card">
+<h2>Decades</h2>
+<p>Joy Division</p>
+<div class="video">
+<iframe src="https://www.youtube.com/embed/pS2vsRCzeCU" title="Decades - Joy Division" allowfullscreen loading="lazy"></iframe>
+</div>
+</div>
 
 <p><a href="index.html">Torna alla home</a></p>
+
+</main>
 
 </body>
 </html>
