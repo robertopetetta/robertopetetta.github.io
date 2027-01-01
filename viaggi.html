@@ -57,6 +57,16 @@ h2{
     border-radius:8px;
 }
 
+#mappa-notti{
+    height:550px;
+    border-radius:8px;
+}
+
+.bandierina svg{
+    display:block;
+    filter:drop-shadow(0 1px 1px rgba(0,0,0,0.4));
+}
+
 .stats{
     color:#555;
     margin:4px 0 12px;
@@ -72,6 +82,12 @@ h2{
 <main>
 
 <p><a class="btn-home" href="index.html">Torna alla home</a></p>
+
+<div class="card" id="dove-ho-dormito">
+<h2>Dove ho dormito</h2>
+<p class="stats">122 località in 8 paesi. Tocca una bandierina per vedere il nome.</p>
+<div id="mappa-notti"></div>
+</div>
 
 <div class="card">
 <h2>Di un giorno: Travedona - Angera A/R</h2>
@@ -113,6 +129,150 @@ L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
 }).addTo(mappa);
 var linea = L.polyline(percorso, {color: '#1565c0', weight: 4}).addTo(mappa);
 mappa.fitBounds(linea.getBounds(), {padding: [20, 20]});
+
+// Posti dove ho dormito: [località, paese, latitudine, longitudine]
+var notti = [
+    ["Alagna Valsesia", "Italia", 45.8518, 7.9375],
+    ["Alassio", "Italia", 44.0039, 8.1671],
+    ["Alleghe", "Italia", 46.4072, 12.0234],
+    ["Ampezzo", "Italia", 46.4146, 12.7963],
+    ["Aquileia", "Italia", 45.7683, 13.3678],
+    ["Arba", "Italia", 46.1461, 12.7901],
+    ["Arta Terme", "Italia", 46.4802, 13.0204],
+    ["Asciano", "Italia", 43.2348, 11.5594],
+    ["Asolo", "Italia", 45.7885, 11.917],
+    ["Bardi", "Italia", 44.6314, 9.7291],
+    ["Belluno", "Italia", 46.1426, 12.2156],
+    ["Bibione", "Italia", 45.6356, 13.0362],
+    ["Bormio", "Italia", 46.4672, 10.3701],
+    ["Borzonasca", "Italia", 44.42, 9.3885],
+    ["Calenzano", "Italia", 43.8545, 11.1661],
+    ["Camerana", "Italia", 44.4234, 8.1414],
+    ["Campitello di Fassa", "Italia", 46.4758, 11.7411],
+    ["Canelli", "Italia", 44.7208, 8.2928],
+    ["Caprile di Codigoro", "Italia", 44.8593, 12.1661],
+    ["Carbonin", "Italia", 46.6205, 12.2177],
+    ["Cà Staccolo (Urbino)", "Italia", 43.7447, 12.6372],
+    ["Cerese di Virgilio", "Italia", 45.1181, 10.7888],
+    ["Corvara in Badia", "Italia", 46.5504, 11.8734],
+    ["Demonte", "Italia", 44.3165, 7.2981],
+    ["Diano Marina", "Italia", 43.9109, 8.0803],
+    ["Dogliani", "Italia", 44.5333, 7.9451],
+    ["Fermo", "Italia", 43.163, 13.7227],
+    ["Finale Ligure", "Italia", 44.1695, 8.3436],
+    ["Fossalon di Grado", "Italia", 45.7302, 13.4871],
+    ["Fratta Terme", "Italia", 44.1416, 12.1021],
+    ["Gera Lario", "Italia", 46.17, 9.3674],
+    ["Gorino Ferrarese", "Italia", 44.8229, 12.3477],
+    ["Gorizia", "Italia", 45.9409, 13.6217],
+    ["Grado", "Italia", 45.6777, 13.4032],
+    ["Gualdo Tadino", "Italia", 43.2294, 12.7786],
+    ["Guastalla", "Italia", 44.9117, 10.6619],
+    ["Gubbio", "Italia", 43.35, 12.5731],
+    ["Gussago", "Italia", 45.5836, 10.1572],
+    ["Imperia", "Italia", 43.8892, 8.0393],
+    ["Magione", "Italia", 43.1418, 12.2117],
+    ["Magrè all'Adige", "Italia", 46.2879, 11.2107],
+    ["Manciano", "Italia", 42.5887, 11.5181],
+    ["Marina di Andora", "Italia", 43.9535, 8.1546],
+    ["Marta", "Italia", 42.5332, 11.9242],
+    ["Moncalvo", "Italia", 45.0506, 8.2628],
+    ["Moneglia", "Italia", 44.239, 9.4908],
+    ["Monselice", "Italia", 45.239, 11.7498],
+    ["Montalcino", "Italia", 43.054, 11.4885],
+    ["Monteu Roero", "Italia", 44.7806, 7.9338],
+    ["Monzambano", "Italia", 45.3853, 10.6933],
+    ["Muggia", "Italia", 45.6042, 13.7675],
+    ["Occhiobello", "Italia", 44.9224, 11.5814],
+    ["Ospedaletti", "Italia", 43.8022, 7.7183],
+    ["Ospitale di Cadore", "Italia", 46.3281, 12.3226],
+    ["Ostiglia", "Italia", 45.0698, 11.135],
+    ["Padova", "Italia", 45.408, 11.8859],
+    ["Paesana", "Italia", 44.6833, 7.2757],
+    ["Palo (Sassello)", "Italia", 44.4881, 8.5493],
+    ["Paluzza", "Italia", 46.532, 13.0159],
+    ["Pellegrino Parmense", "Italia", 44.7295, 9.9324],
+    ["Perugia", "Italia", 43.1122, 12.3888],
+    ["Pietra Ligure", "Italia", 44.1492, 8.2821],
+    ["Pieve Ottoville (Zibello)", "Italia", 45.0126, 10.1551],
+    ["Pisa", "Italia", 43.7085, 10.4036],
+    ["Pontebba", "Italia", 46.5054, 13.3062],
+    ["Pontinvrea", "Italia", 44.4421, 8.4362],
+    ["Porto Ercole", "Italia", 42.4017, 11.2052],
+    ["Porto Levante (Porto Viro)", "Italia", 45.0495, 12.3643],
+    ["Punta Marina", "Italia", 44.4427, 12.2909],
+    ["Rapolano Terme", "Italia", 43.295, 11.6026],
+    ["Roddino", "Italia", 44.5738, 8.0191],
+    ["San Giuliano Terme", "Italia", 43.7637, 10.4386],
+    ["San Lorenzo al Mare", "Italia", 43.8538, 7.9641],
+    ["San Martino di Castrozza", "Italia", 46.2623, 11.8028],
+    ["Sanremo", "Italia", 43.8173, 7.7772],
+    ["San Vito di Cadore", "Italia", 46.4601, 12.2048],
+    ["Sarnico", "Italia", 45.671, 9.9615],
+    ["Savigliano", "Italia", 44.6481, 7.6568],
+    ["Savona", "Italia", 44.309, 8.4771],
+    ["Scansano", "Italia", 42.6878, 11.3298],
+    ["Selva di Cadore", "Italia", 46.4503, 12.0569],
+    ["Selva di Val Gardena", "Italia", 46.5547, 11.7604],
+    ["Sequals", "Italia", 46.1638, 12.8304],
+    ["Serravalle (Ariano nel Polesine)", "Italia", 44.9653, 12.0466],
+    ["Sirmione", "Italia", 45.4974, 10.6051],
+    ["Sommariva del Bosco", "Italia", 44.7726, 7.7818],
+    ["Spello", "Italia", 42.9923, 12.6663],
+    ["Spoleto", "Italia", 42.7407, 12.739],
+    ["Spotorno", "Italia", 44.2264, 8.4165],
+    ["Teolo", "Italia", 45.3487, 11.6718],
+    ["Terni", "Italia", 42.5633, 12.6433],
+    ["Thiene", "Italia", 45.7088, 11.4796],
+    ["Todi", "Italia", 42.7788, 12.412],
+    ["Tolmezzo", "Italia", 46.4, 13.0205],
+    ["Torre dell'Orso", "Italia", 40.2753, 18.4276],
+    ["Trasaghis", "Italia", 46.2816, 13.0755],
+    ["Trevi", "Italia", 42.8777, 12.7494],
+    ["Trieste", "Italia", 45.6495, 13.7768],
+    ["Udine", "Italia", 46.0693, 13.2371],
+    ["Varazze", "Italia", 44.3641, 8.5963],
+    ["Ventimiglia", "Italia", 43.7896, 7.6087],
+    ["Vernazza", "Italia", 44.135, 9.6835],
+    ["Vigoleno", "Italia", 44.8166, 9.9005],
+    ["Villastrada", "Italia", 44.9764, 10.6428],
+    ["Vittorio Veneto", "Italia", 45.9803, 12.3006],
+    ["Bad Gastein", "Austria", 47.1155, 13.1347],
+    ["Bischofshofen", "Austria", 47.4167, 13.2167],
+    ["Dölsach", "Austria", 46.8283, 12.8453],
+    ["Spittal an der Drau", "Austria", 46.8, 13.5],
+    ["Villach", "Austria", 46.6103, 13.8558],
+    ["Monterosso (Crveni Vrh)", "Croazia", 45.4924, 13.5393],
+    ["Montona (Motovun)", "Croazia", 45.3367, 13.8286],
+    ["Parenzo (Poreč)", "Croazia", 45.2257, 13.5951],
+    ["Baudinard-sur-Verdon", "Francia", 43.7162, 6.1348],
+    ["La Ciotat", "Francia", 43.1748, 5.6045],
+    ["Sainte-Maxime", "Francia", 43.3091, 6.6385],
+    ["Saintes-Maries-de-la-Mer", "Francia", 43.4521, 4.4291],
+    ["Langenau", "Germania", 48.4962, 10.1185],
+    ["Pirano", "Slovenia", 45.5278, 13.5706],
+    ["Barcellona", "Spagna", 41.3888, 2.159],
+    ["Losanna", "Svizzera", 46.516, 6.6328],
+    ["Reckingen - Gluringen", "Svizzera", 46.4696, 8.2432]
+];
+var mappaNotti = L.map('mappa-notti');
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+    maxZoom: 18,
+    attribution: '&copy; OpenStreetMap'
+}).addTo(mappaNotti);
+var bandierina = L.divIcon({
+    className: 'bandierina',
+    html: '<svg width="20" height="26" viewBox="0 0 20 26"><path d="M4 2L19 7L4 12Z" fill="#d32f2f"/><path d="M3 1V25" stroke="#333" stroke-width="2" stroke-linecap="round"/></svg>',
+    iconSize: [20, 26],
+    iconAnchor: [3, 25],
+    popupAnchor: [6, -22]
+});
+notti.forEach(function (n) {
+    L.marker([n[2], n[3]], {icon: bandierina, title: n[0], alt: n[0]})
+        .bindPopup('<b>' + n[0] + '</b><br>' + n[1])
+        .addTo(mappaNotti);
+});
+mappaNotti.fitBounds(notti.map(function (n) { return [n[2], n[3]]; }), {padding: [20, 20]});
 </script>
 
 </body>
